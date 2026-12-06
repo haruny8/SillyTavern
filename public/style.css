@@ -1650,11 +1650,6 @@ button {
     outline: none;
 }
 
-#send_form:has(#send_textarea:focus-visible) {
-    border-color: var(--interactable-outline-color-faint);
-    outline: 1px solid var(--interactable-outline-color-faint);
-}
-
 #form_sheld.isExecutingCommandsFromChatInput.script_paused #send_textarea {
     animation-name: script_progress_pulse;
     animation-duration: 1500ms;
