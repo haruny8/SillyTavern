@@ -184,8 +184,8 @@ async function getGalleryItems(url) {
 
     for (const file of data) {
         const item = {
-            src: `user/images/${url}/${file}`,
-            srct: `user/images/${url}/${file}`,
+            src: `user/images/${encodeURIComponent(url)}/${encodeURIComponent(file)}`,
+            srct: `user/images/${encodeURIComponent(url)}/${encodeURIComponent(file)}`,
             title: '',
             filename: file,
         };
@@ -841,11 +841,11 @@ async function initNanogallery(items, url) {
         fnThumbnailOpen: viewWithLightbox,
         fnThumbnailInit: function (/** @type {JQuery<HTMLElement>} */ $thumbnail, /** @type {{src: string, filename: string}} */ item) {
             if (!item?.src) return;
-            $thumbnail.attr('title', item.filename || String(item.src).split('/').pop());
+            $thumbnail.attr('title', item.filename || decodeURIComponent(String(item.src).split('/').pop()));
 
             // Show tag badge if the image has tags
             const avatarKey = getCurrentAvatarKey();
-            const fn = item.filename || String(item.src).split('/').pop();
+            const fn = item.filename || decodeURIComponent(String(item.src).split('/').pop());
             const tags = getTagsForFile(avatarKey, fn);
             if (tags.length > 0) {
                 const badge = document.createElement('div');
@@ -969,7 +969,7 @@ async function showCharGallery(deleteModeState = false) {
         await loadFileToDocument(`${extensionFolderPath}nanogallery2.woff.min.css`, 'css');
         await loadFileToDocument(`${extensionFolderPath}jquery.nanogallery2.min.js`, 'js');
         firstTime = false;
-        toastr.info('Images can also be found in the folder `user/images`', 'Drag and drop images onto the gallery to upload them', { timeOut: 6000 });
+        toastr.info(t`Images can also be found in the folder \`user/images\``, 'Drag and drop images onto the gallery to upload them', { timeOut: 6000 });
     }
 
     try {
