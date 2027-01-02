@@ -733,7 +733,7 @@ async function firstLoadInit() {
     initLoaderOverlay.classList.add('splash-screen');
 
     const splashLogo = document.createElement('img');
-    splashLogo.src = '/img/logo.png';
+    splashLogo.src = '/img/loading_chibis_grid.webp';
     splashLogo.alt = 'SillyTavern';
     splashLogo.className = 'splash-logo';
     splashLogo.ariaLabel = t`SillyTavern Logo`;
